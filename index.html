@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中学信息技术 - 贪吃蛇教育游戏</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部栏 -->
+        <header class="app-header">
+            <h1>贪吃蛇·信息技术闯关</h1>
+            <div class="header-actions">
+                <button id="btn-howto" class="ghost">玩法说明</button>
+                <button id="btn-reset" class="ghost" title="重置并回到首页">重置</button>
+            </div>
+        </header>
+
+        <!-- 开始界面 / 模块选择 -->
+        <section id="screen-start" class="screen active">
+            <div class="panel">
+                <h2>选择知识模块</h2>
+                <p class="subtitle">用方向键控制贪吃蛇，吃掉正确答案的果实即可过关。</p>
+                <div class="module-grid">
+                    <button class="module-card" data-module="0">
+                        <div class="module-title">模块一</div>
+                        <div class="module-desc">计算机基础知识</div>
+                    </button>
+                    <button class="module-card" data-module="1">
+                        <div class="module-title">模块二</div>
+                        <div class="module-desc">网络与互联网基础</div>
+                    </button>
+                    <button class="module-card" data-module="2">
+                        <div class="module-title">模块三</div>
+                        <div class="module-desc">办公软件应用</div>
+                    </button>
+                    <button class="module-card" data-module="3">
+                        <div class="module-title">模块四</div>
+                        <div class="module-desc">信息技术与社会</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 游戏界面 -->
+        <section id="screen-game" class="screen">
+            <div class="game-layout">
+                <aside class="sidebar">
+                    <div class="stat">
+                        <div class="label">当前模块</div>
+                        <div id="stat-module" class="value">-</div>
+                    </div>
+                    <div class="stat">
+                        <div class="label">题目进度</div>
+                        <div class="progress">
+                            <div id="progress-bar" class="progress-bar"></div>
+                        </div>
+                        <div id="stat-progress" class="value">0 / 10</div>
+                    </div>
+                    <div class="stat">
+                        <div class="label">得分</div>
+                        <div id="stat-score" class="value">0</div>
+                    </div>
+                    <div class="option-box">
+                        <div class="option-title">本题选项</div>
+                        <ul class="option-list">
+                            <li><span class="chip chip-a">A</span><span id="opt-A" class="opt-text">—</span></li>
+                            <li><span class="chip chip-b">B</span><span id="opt-B" class="opt-text">—</span></li>
+                            <li><span class="chip chip-c">C</span><span id="opt-C" class="opt-text">—</span></li>
+                            <li><span class="chip chip-d">D</span><span id="opt-D" class="opt-text">—</span></li>
+                        </ul>
+                    </div>
+                    <div class="rule-box">
+                        <div class="rule-title">规则</div>
+                        <ul>
+                            <li>方向键或 WASD 控制移动</li>
+                            <li>吃到正确答案进入下一题</li>
+                            <li>吃错将结束本轮并可重试该题</li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <main class="playground">
+                    <div class="question-box">
+                        <div id="question-text" class="question-text">题目加载中…</div>
+                        <div class="options-legend">
+                            <span class="chip chip-a">A</span>
+                            <span class="chip chip-b">B</span>
+                            <span class="chip chip-c">C</span>
+                            <span class="chip chip-d">D</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrap canvas-death">
+                        <div id="death-overlay" class="death-overlay" style="display:none;">× 游戏失败</div>
+                        <canvas id="game-canvas" width="560" height="560"></canvas>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- 结束界面 -->
+        <section id="screen-end" class="screen">
+            <div class="panel">
+                <h2 id="end-title">本轮结束</h2>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <div class="label">模块</div>
+                        <div id="end-module" class="value">-</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="label">正确题数</div>
+                        <div id="end-correct" class="value">0</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="label">总得分</div>
+                        <div id="end-score" class="value">0</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="label">用时</div>
+                        <div id="end-time" class="value">0s</div>
+                    </div>
+                </div>
+                <div class="end-question">
+                    <div class="label">本题题目</div>
+                    <div id="end-question-text" class="value">-</div>
+                    <ul class="end-options">
+                        <li><span class="chip chip-a">A</span><span id="end-opt-A" class="opt-text">—</span></li>
+                        <li><span class="chip chip-b">B</span><span id="end-opt-B" class="opt-text">—</span></li>
+                        <li><span class="chip chip-c">C</span><span id="end-opt-C" class="opt-text">—</span></li>
+                        <li><span class="chip chip-d">D</span><span id="end-opt-D" class="opt-text">—</span></li>
+                    </ul>
+                </div>
+                <div class="actions">
+                    <button id="btn-retry" class="primary">重试本题</button>
+                    <button id="btn-next" class="secondary">下一题</button>
+                    <button id="btn-home" class="ghost">返回首页</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 玩法说明弹层 -->
+        <div id="modal-howto" class="modal hidden" aria-hidden="true">
+            <div class="modal-content">
+                <h3>玩法说明</h3>
+                <ol>
+                    <li>方向键或 WASD 控制贪吃蛇移动。</li>
+                    <li>吃掉标有 A/B/C/D 的果实来选择答案。</li>
+                    <li>选择正确进入下一题；选错结束本轮，可重试当前题。</li>
+                    <li>完成 10 题即通关该模块，依据速度与正确率计分。</li>
+                </ol>
+                <div class="modal-actions">
+                    <button id="btn-close-howto" class="primary">知道了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <noscript>需要启用 JavaScript 才能开始游戏。</noscript>
+</body>
+</html>
+
+
