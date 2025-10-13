@@ -104,9 +104,51 @@ canvas{background:repeating-linear-gradient(0deg,#f8fafc,#f8fafc 28px,#f1f5f9 28
 .modal-content h3{margin-top:0}
 .modal-actions{display:flex;justify-content:flex-end;margin-top:10px}
 
-/* 响应式 */
+/* 手机横屏优化 */
 @media (max-width: 1024px){
   .game-layout{grid-template-columns:1fr}
+}
+
+/* 手机横屏专用样式 */
+@media (max-width: 768px) and (orientation: landscape){
+  #app{padding:8px 12px 20px}
+  .app-header{padding:4px 0}
+  .app-header h1{font-size:18px}
+  
+  .game-layout{grid-template-columns:280px 1fr;gap:12px}
+  .sidebar{padding:10px}
+  .stat{padding:8px;margin-bottom:8px}
+  .value{font-size:16px}
+  
+  .question-box{padding:8px;margin-bottom:8px}
+  .question-text{font-size:14px;line-height:1.4}
+  
+  .canvas-wrap{padding:6px}
+  canvas{max-width:100%;height:auto}
+  
+  .mobile-controls{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .control-row{display:flex;justify-content:center;gap:8px}
+  .control-btn{
+    width:50px;height:50px;border-radius:50%;
+    background:#f1f5f9;border:2px solid #e2e8f0;
+    font-size:20px;font-weight:bold;color:#475569;
+    display:flex;align-items:center;justify-content:center;
+    touch-action:manipulation;user-select:none;
+    transition:all 0.1s ease;
+  }
+  .control-btn:active{
+    background:#e2e8f0;transform:scale(0.95);
+  }
+}
+
+/* 手机竖屏隐藏触控键 */
+@media (max-width: 768px) and (orientation: portrait){
+  .mobile-controls{display:none}
+}
+
+/* 桌面端隐藏触控键 */
+@media (min-width: 769px){
+  .mobile-controls{display:none}
 }
 
 

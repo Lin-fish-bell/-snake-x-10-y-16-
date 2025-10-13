@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>中学信息技术 - 贪吃蛇教育游戏</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,6 +97,17 @@
                     <div class="canvas-wrap canvas-death">
                         <div id="death-overlay" class="death-overlay" style="display:none;">× 游戏失败</div>
                         <canvas id="game-canvas" width="560" height="560"></canvas>
+                    </div>
+                    <!-- 手机触控方向键 -->
+                    <div class="mobile-controls">
+                        <div class="control-row">
+                            <button class="control-btn" data-dir="up">↑</button>
+                        </div>
+                        <div class="control-row">
+                            <button class="control-btn" data-dir="left">←</button>
+                            <button class="control-btn" data-dir="down">↓</button>
+                            <button class="control-btn" data-dir="right">→</button>
+                        </div>
                     </div>
                 </main>
             </div>

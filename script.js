@@ -127,6 +127,8 @@ function setScreen(id){
 function resetGameToStart(){
   cancelAnimationFrame(rafId);
   state = initialState();
+  // 重置分数显示
+  statScore.textContent = '0';
   setScreen(screenStart);
 }
 
@@ -140,6 +142,8 @@ function startModule(moduleIndex){
   state.snake = [{ x: 10, y: 16 }];
   state.direction = { x: 1, y: 0 };
   state.nextDirection = { x: 1, y: 0 };
+  // 初始化分数显示
+  statScore.textContent = '0';
   loadQuestion();
   lastTick = performance.now();
   rafId = requestAnimationFrame(gameLoop);
@@ -155,6 +159,9 @@ function loadQuestion(){
   // 进度条显示已完成题数（questionIndex），文本显示当前题序
   statProgress.textContent = `${state.questionIndex+1} / 10`;
   progressBar.style.width = `${(state.questionIndex/10)*100}%`;
+  
+  // 更新分数显示
+  statScore.textContent = String(state.score);
 
   // 左侧显示选项文字
   const optMap = { A: '#opt-A', B: '#opt-B', C: '#opt-C', D: '#opt-D' };
@@ -163,7 +170,7 @@ function loadQuestion(){
     if(el) el.textContent = item.opts[i];
   });
 
-  // 生成四个选项果实 A-D（不重置蛇，保持增长状态）
+  // 生成四个选项果实 A-D
   const labels = ['A','B','C','D'];
   const occupied = new Set();
   // 避免果实生成在蛇身上
@@ -274,6 +281,8 @@ function step(){
       state.score += 10; // 基础分
       state.correctCount += 1;
       state.questionIndex += 1;
+      // 更新分数显示
+      statScore.textContent = String(state.score);
       // 答对题目时蛇增长，不重置位置（newHead 已经在上面 unshift 到 snake 中了）
       positiveBurst(newHead);
       setTimeout(()=>{
@@ -366,19 +375,44 @@ function showEnd(isPass, msg){
   setScreen(screenEnd);
 }
 
-// 键盘控制
+// 方向控制（键盘+触控）
 const keyToDir = {
   ArrowUp:{x:0,y:-1}, ArrowDown:{x:0,y:1}, ArrowLeft:{x:-1,y:0}, ArrowRight:{x:1,y:0},
   w:{x:0,y:-1}, s:{x:0,y:1}, a:{x:-1,y:0}, d:{x:1,y:0},
   W:{x:0,y:-1}, S:{x:0,y:1}, A:{x:-1,y:0}, D:{x:1,y:0},
 };
-document.addEventListener('keydown', (e)=>{
-  const dir = keyToDir[e.key];
+const dirMap = {
+  up: {x:0,y:-1}, down: {x:0,y:1}, left: {x:-1,y:0}, right: {x:1,y:0}
+};
+
+function handleDirection(dir){
   if(!dir || state.isOver) return;
   // 禁止直接 180 度反向
   if(dir.x + state.direction.x === 0 && dir.y + state.direction.y === 0) return;
   state.nextDirection = dir;
+}
+
+// 键盘控制
+document.addEventListener('keydown', (e)=>{
+  const dir = keyToDir[e.key];
+  handleDirection(dir);
 });
+
+// 触控控制（延迟绑定，确保DOM加载完成）
+function initMobileControls(){
+  document.querySelectorAll('.control-btn').forEach(btn => {
+    btn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const dir = dirMap[btn.getAttribute('data-dir')];
+      handleDirection(dir);
+    });
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const dir = dirMap[btn.getAttribute('data-dir')];
+      handleDirection(dir);
+    });
+  });
+}
 
 // 事件绑定
 document.querySelectorAll('.module-card').forEach(btn=>{
@@ -401,14 +435,20 @@ btnCloseHowto.addEventListener('click', ()=>{
 });
 
 btnRetry.addEventListener('click', ()=>{
-  // 重试当前题：仅重置 isOver 并回到游戏屏幕
+  // 重试当前题：重置游戏状态但保持当前题目进度
   state.isOver = false;
   if(deathOverlay){ deathOverlay.style.display = 'none'; }
   setScreen(screenGame);
-  // 重试时重置蛇到初始状态
+  
+  // 重置蛇到初始状态，但保持当前题目索引
   state.snake = [{ x: 10, y: 16 }];
   state.direction = { x: 1, y: 0 };
   state.nextDirection = { x: 1, y: 0 };
+  
+  // 更新分数显示
+  statScore.textContent = String(state.score);
+  
+  // 重新加载当前题目
   loadQuestion();
   lastTick = performance.now();
   rafId = requestAnimationFrame(gameLoop);
@@ -420,5 +460,7 @@ btnNext.addEventListener('click', ()=>{
 
 // 初始
 setScreen(screenStart);
+// 初始化手机触控
+initMobileControls();
 
 
