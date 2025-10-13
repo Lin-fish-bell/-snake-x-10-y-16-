@@ -97,8 +97,17 @@
                     <div class="canvas-wrap canvas-death">
                         <div id="death-overlay" class="death-overlay" style="display:none;">× 游戏失败</div>
                         <canvas id="game-canvas" width="560" height="560"></canvas>
+                        <!-- 手机滑动控制区域 -->
+                        <div id="swipe-control" class="swipe-control">
+                            <div class="swipe-indicator">
+                                <div class="swipe-arrow swipe-up">↑</div>
+                                <div class="swipe-arrow swipe-down">↓</div>
+                                <div class="swipe-arrow swipe-left">←</div>
+                                <div class="swipe-arrow swipe-right">→</div>
+                            </div>
+                        </div>
                     </div>
-                    <!-- 手机触控方向键 -->
+                    <!-- 手机触控方向键（备用） -->
                     <div class="mobile-controls">
                         <div class="control-row">
                             <button class="control-btn" data-dir="up">↑</button>

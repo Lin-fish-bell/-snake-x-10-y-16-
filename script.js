@@ -414,6 +414,90 @@ function initMobileControls(){
   });
 }
 
+// 滑动控制
+function initSwipeControls(){
+  const swipeControl = document.getElementById('swipe-control');
+  if(!swipeControl) return;
+  
+  let startX = 0, startY = 0;
+  let isSwipeActive = false;
+  
+  // 触摸开始
+  swipeControl.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    startX = touch.clientX;
+    startY = touch.clientY;
+    isSwipeActive = true;
+  });
+  
+  // 触摸移动
+  swipeControl.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if(!isSwipeActive) return;
+    
+    const touch = e.touches[0];
+    const deltaX = touch.clientX - startX;
+    const deltaY = touch.clientY - startY;
+    const threshold = 30; // 滑动阈值
+    
+    // 清除所有箭头高亮
+    document.querySelectorAll('.swipe-arrow').forEach(arrow => {
+      arrow.classList.remove('active');
+    });
+    
+    // 判断滑动方向并高亮对应箭头
+    if(Math.abs(deltaX) > Math.abs(deltaY)){
+      if(deltaX > threshold){
+        document.querySelector('.swipe-right').classList.add('active');
+      }else if(deltaX < -threshold){
+        document.querySelector('.swipe-left').classList.add('active');
+      }
+    }else{
+      if(deltaY > threshold){
+        document.querySelector('.swipe-down').classList.add('active');
+      }else if(deltaY < -threshold){
+        document.querySelector('.swipe-up').classList.add('active');
+      }
+    }
+  });
+  
+  // 触摸结束
+  swipeControl.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    if(!isSwipeActive) return;
+    
+    const touch = e.changedTouches[0];
+    const deltaX = touch.clientX - startX;
+    const deltaY = touch.clientY - startY;
+    const threshold = 30;
+    
+    // 判断最终滑动方向
+    if(Math.abs(deltaX) > Math.abs(deltaY)){
+      if(deltaX > threshold){
+        handleDirection({x:1, y:0}); // 右
+      }else if(deltaX < -threshold){
+        handleDirection({x:-1, y:0}); // 左
+      }
+    }else{
+      if(deltaY > threshold){
+        handleDirection({x:0, y:1}); // 下
+      }else if(deltaY < -threshold){
+        handleDirection({x:0, y:-1}); // 上
+      }
+    }
+    
+    // 清除高亮
+    setTimeout(() => {
+      document.querySelectorAll('.swipe-arrow').forEach(arrow => {
+        arrow.classList.remove('active');
+      });
+    }, 200);
+    
+    isSwipeActive = false;
+  });
+}
+
 // 事件绑定
 document.querySelectorAll('.module-card').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -462,5 +546,7 @@ btnNext.addEventListener('click', ()=>{
 setScreen(screenStart);
 // 初始化手机触控
 initMobileControls();
+// 初始化滑动控制
+initSwipeControls();
 
 

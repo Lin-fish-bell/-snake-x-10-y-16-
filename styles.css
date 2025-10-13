@@ -123,32 +123,51 @@ canvas{background:repeating-linear-gradient(0deg,#f8fafc,#f8fafc 28px,#f1f5f9 28
   .question-box{padding:8px;margin-bottom:8px}
   .question-text{font-size:14px;line-height:1.4}
   
-  .canvas-wrap{padding:6px}
+  .canvas-wrap{padding:6px;position:relative}
   canvas{max-width:100%;height:auto}
   
-  .mobile-controls{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-  .control-row{display:flex;justify-content:center;gap:8px}
-  .control-btn{
-    width:50px;height:50px;border-radius:50%;
-    background:#f1f5f9;border:2px solid #e2e8f0;
-    font-size:20px;font-weight:bold;color:#475569;
+  /* 滑动控制区域 */
+  .swipe-control{
+    position:absolute;top:0;left:0;right:0;bottom:0;
+    background:rgba(0,0,0,0.05);border-radius:10px;
     display:flex;align-items:center;justify-content:center;
-    touch-action:manipulation;user-select:none;
-    transition:all 0.1s ease;
+    pointer-events:auto;touch-action:manipulation;
   }
-  .control-btn:active{
-    background:#e2e8f0;transform:scale(0.95);
+  .swipe-indicator{
+    position:relative;width:120px;height:120px;
+    background:rgba(255,255,255,0.1);
+    border:2px dashed rgba(255,255,255,0.3);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
   }
+  .swipe-arrow{
+    position:absolute;width:24px;height:24px;
+    background:rgba(255,255,255,0.2);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:bold;color:rgba(255,255,255,0.8);
+    transition:all 0.2s ease;opacity:0;
+  }
+  .swipe-arrow.active{
+    opacity:1;background:rgba(34,197,94,0.3);color:#22c55e;
+    transform:scale(1.2);
+  }
+  .swipe-up{top:8px;left:50%;transform:translateX(-50%);}
+  .swipe-down{bottom:8px;left:50%;transform:translateX(-50%);}
+  .swipe-left{left:8px;top:50%;transform:translateY(-50%);}
+  .swipe-right{right:8px;top:50%;transform:translateY(-50%);}
+  
+  .mobile-controls{display:none}
 }
 
 /* 手机竖屏隐藏触控键 */
 @media (max-width: 768px) and (orientation: portrait){
   .mobile-controls{display:none}
+  .swipe-control{display:none}
 }
 
 /* 桌面端隐藏触控键 */
 @media (min-width: 769px){
   .mobile-controls{display:none}
+  .swipe-control{display:none}
 }
 
 
